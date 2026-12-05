@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^([^\\s].*)\\((\\d+|\\d+,\\d+|\\d+,\\d+,\\d+,\\d+)\\):\\s+(error|warning|info)\\s+(TS\\d+)\\s*:\\s*(.*)$",
+          "file": 1,
+          "location": 2,
+          "severity": 3,
+          "code": 4,
+          "message": 5
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*VITE.*",
+          "endsPattern": ".*Local:.*"
+        }
+      },
+      "label": "npm: dev",
+      "detail": "vite --port=3000 --host=0.0.0.0"
+    },
+    {
+      "type": "npm",
+      "script": "build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$tsc"],
+      "label": "npm: build",
+      "detail": "tsc && vite build"
+    },
+    {
+      "label": "Capacitor: Sync All Platforms",
+      "type": "shell",
+      "command": "npm run build && npx cap sync",
+      "problemMatcher": []
+    },
+    {
+      "label": "Capacitor: Open Android Studio",
+      "type": "shell",
+      "command": "npx cap open android",
+      "problemMatcher": []
+    },
+    {
+      "label": "Capacitor: Open Xcode (iOS)",
+      "type": "shell",
+      "command": "npx cap open ios",
+      "problemMatcher": []
+    }
+  ]
+}
